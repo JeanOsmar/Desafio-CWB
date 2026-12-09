@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minhas Inscrições e Histórico — Desafio CWB</title>
+
+  <!-- Fontes do Google -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+
+  <!-- Google Material Icons -->
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+  <!-- CSS Principal -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Cabeçalho padrão -->
+  <header class="topo">
+    <div class="container topo-conteudo">
+      <a href="index.html" class="logo">
+        <span class="material-icons logo-icone">terrain</span>
+        <span>DESAFIO <strong>CWB</strong></span>
+      </a>
+
+      <nav class="menu">
+        <a href="index.html">Início</a>
+        <a href="provas.html">Provas e Kits</a>
+        <a href="dicas.html">Dicas de Corrida</a>
+        <a href="sobre.html">Sobre</a>
+        <a href="inscricoes.html" class="ativo">Minhas Inscrições</a>
+        <a href="cadastro.html" class="btn-menu">Cadastrar Atleta</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container secao">
+    <h1>Minhas Inscrições e Histórico de Pace</h1>
+    <p class="subtitulo">
+      Consulte aqui os registos guardados no teu navegador (`localStorage`) e faça novos cadastros ou inscrições.
+    </p>
+
+    <!-- Lista de inscrições/registos guardados no localStorage -->
+    <section class="card">
+      <h2>Registos Salvos no Navegador</h2>
+      <div id="lista-inscricoes-local">
+        <p>Nenhum registo local encontrado ainda. Faça o <a href="cadastro.html">Cadastro do Atleta</a> ou registe o seu pace em <a href="dicas.html">Dicas de Corrida</a>.</p>
+      </div>
+    </section>
+
+    <div class="acao-centro">
+      <a href="cadastro.html" class="btn-principal">Novo Cadastro de Atleta</a>
+    </div>
+  </main>
+
+  <!-- Rodapé padrão -->
+  <footer class="rodape">
+    <div class="container">
+      <p><strong>DESAFIO CWB</strong> — Trilhas e Corridas no Caminho do Itupava.</p>
+      <p class="rodape-menor">Projeto Integrador • Desenvolvimento Web</p>
+    </div>
+  </footer>
+<!-- JavaScript principal para cálculo de pace e histórico no localStorage -->
+  <script src="script.js"></script>
+</body>
+</html>

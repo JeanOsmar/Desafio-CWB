@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadastro do Atleta — Desafio CWB</title>
+
+  <!-- Fontes do Google (Montserrat para títulos e Inter para textos) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+
+  <!-- Ícones gratuitos do Google Material Icons -->
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+  <!-- Folha de estilo principal do site -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Cabeçalho padrão com logo e navegação entre páginas -->
+  <header class="topo">
+    <div class="container topo-conteudo">
+      <a href="index.html" class="logo">
+        <span class="material-icons logo-icone">terrain</span>
+        <span>DESAFIO <strong>CWB</strong></span>
+      </a>
+
+      <nav class="menu">
+        <a href="index.html">Início</a>
+        <a href="provas.html">Provas e Kits</a>
+        <a href="dicas.html">Dicas de Corrida</a>
+        <a href="sobre.html">Sobre</a>
+        <a href="inscricoes.html">Minhas Inscrições</a>
+        <a href="cadastro.html" class="btn-menu ativo">Cadastrar Atleta</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container secao">
+    <h1>Cadastro do Atleta</h1>
+    <p class="subtitulo">
+      Preencha seus dados para registrar seu perfil no <strong>Desafio CWB</strong> e escolher seu percurso no Caminho do Itupava.
+    </p>
+
+    <!-- Formulário enviado via POST para o cadastro.php salvar no banco de dados -->
+    <!-- Observação LGPD: pedimos apenas dados básicos de contato e prova (sem CPF ou endereço residencial) -->
+    <form action="cadastro.php" method="POST" class="formulario-card">
+      <div class="campo">
+        <label for="nome">Nome completo</label>
+        <input type="text" id="nome" name="nome" placeholder="Ex.: Lucas Almeida" required>
+      </div>
+
+      <div class="campo">
+        <label for="email">E-mail</label>
+        <input type="email" id="email" name="email" placeholder="Ex.: lucas@email.com" required>
+      </div>
+
+      <div class="campo">
+        <label for="telefone">Telefone / WhatsApp</label>
+        <input type="tel" id="telefone" name="telefone" placeholder="(41) 99999-9999" required>
+      </div>
+
+      <div class="campo">
+        <label for="percurso">Percurso no Caminho do Itupava</label>
+        <select id="percurso" name="percurso" required>
+          <option value="">Selecione um percurso</option>
+          <option value="1a Cachoeira">1ª Cachoeira</option>
+          <option value="Casa do Barão">Casa do Barão (volta de trem incluída)</option>
+          <option value="Porto de Cima">Porto de Cima (volta de trem incluída)</option>
+        </select>
+      </div>
+
+      <div class="campo">
+        <label for="modalidade">Modalidade</label>
+        <select id="modalidade" name="modalidade" required>
+          <option value="Corrida">Corrida</option>
+          <option value="Caminhada com Guias">Caminhada com Guias</option>
+        </select>
+      </div>
+
+      <div class="campo">
+        <label for="kit">Kit desejado</label>
+        <select id="kit" name="kit" required>
+          <option value="Básico (Apito)">Apito de segurança</option>
+          <option value="Corta-Vento">Jaqueta corta-vento</option>
+          <option value="Hidratação">Mochila de hidratação</option>
+          <option value="Completo">Kit completo (apito + corta-vento + mochila de hidratação)</option>
+        </select>
+      </div>
+
+      <button type="submit" class="btn-principal">Salvar Cadastro</button>
+    </form>
+  </main>
+
+  <!-- Rodapé padrão -->
+  <footer class="rodape">
+    <div class="container">
+      <p><strong>DESAFIO CWB</strong> — Trilhas e Corridas no Caminho do Itupava.</p>
+      <p class="rodape-menor">Projeto Integrador • Desenvolvimento Web</p>
+    </div>
+  </footer>
+
+</body>
+</html>

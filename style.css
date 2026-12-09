@@ -1,0 +1,420 @@
+/* =========================================================
+   VARIÁVEIS DA MARCA (MINI GUIA DE MARCA - DESAFIO CWB)
+   ========================================================= */
+:root {
+  --cor-principal: #1B4332;   /* Verde-Mata Escuro */
+  --cor-apoio: #F8FAFC;       /* Fundo Off-White */
+  --cor-destaque: #F97316;    /* Laranja Trilha (botões e ações) */
+  --cor-texto: #1E293B;       /* Grafite escuro para leitura */
+  --cor-branco: #FFFFFF;
+  --cor-borda: #E2E8F0;
+  --fonte-titulo: 'Montserrat', sans-serif;
+  --fonte-texto: 'Inter', sans-serif;
+}
+
+/* =========================================================
+   RESET BÁSICO E ESTILO GERAL
+   ========================================================= */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--cor-apoio);
+  color: var(--cor-texto);
+  font-family: var(--fonte-texto);
+  line-height: 1.6;
+}
+
+h1, h2, h3 {
+  font-family: var(--fonte-titulo);
+  color: var(--cor-principal);
+  line-height: 1.25;
+}
+
+a {
+  color: var(--cor-principal);
+}
+
+/* Container centralizado para manter margem nas laterais */
+.container {
+  width: 92%;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+/* =========================================================
+   CABEÇALHO E MENU DE NAVEGAÇÃO (MOBILE-FIRST)
+   ========================================================= */
+.topo {
+  background-color: var(--cor-principal);
+  color: var(--cor-branco);
+  padding: 14px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.topo-conteudo {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--cor-branco);
+  text-decoration: none;
+  font-family: var(--fonte-titulo);
+  font-size: 1.25rem;
+  letter-spacing: 0.5px;
+}
+
+.logo-icone {
+  color: var(--cor-destaque);
+  font-size: 1.6rem;
+}
+
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.menu a {
+  color: var(--cor-branco);
+  text-decoration: none;
+  font-size: 0.9rem;
+  padding: 6px 10px;
+  border-radius: 6px;
+  transition: background 0.2s;
+}
+
+.menu a:hover,
+.menu a.ativo {
+  background-color: rgba(255, 255, 255, 0.14);
+}
+
+/* Botão de destaque no menu para Cadastro */
+.menu a.btn-menu {
+  background-color: var(--cor-destaque);
+  color: var(--cor-branco);
+  font-weight: 600;
+}
+
+/* =========================================================
+   BANNER PRINCIPAL (HERO DA PÁGINA INICIAL)
+   ========================================================= */
+/* =========================================================
+   BANNER PRINCIPAL (HERO DA PÁGINA INICIAL)
+   ========================================================= */
+.hero {
+  background-image:
+    linear-gradient(rgba(27, 67, 50, 0.45), rgba(27, 67, 50, 0.60)),
+    url("img/cachoeira.jpg"); /* <-- troca aqui se no VS Code aparecer .jpeg ou .jpg.jpg */
+  background-size: cover;
+  background-position: center 35%;
+  background-repeat: no-repeat;
+  color: var(--cor-branco);
+  padding: 56px 0 64px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.tag-destaque {
+  display: inline-block;
+  background-color: rgba(249, 115, 22, 0.2);
+  color: #FDBA74;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 20px;
+  margin-bottom: 12px;
+}
+
+.hero h1 {
+  color: var(--cor-branco);
+  font-size: 1.85rem;
+  margin-bottom: 14px;
+}
+
+.hero p {
+  max-width: 640px;
+  font-size: 1rem;
+  color: #E2E8F0;
+  margin-bottom: 24px;
+}
+
+.hero-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* =========================================================
+   BOTÕES PRINCIPAIS E SECUNDÁRIOS
+   ========================================================= */
+.btn-principal {
+  display: inline-block;
+  background-color: var(--cor-destaque);
+  color: var(--cor-branco);
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+  border: none;
+  border-radius: 8px;
+  padding: 13px 20px;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.btn-principal:hover {
+  opacity: 0.92;
+}
+
+.btn-secundario {
+  display: inline-block;
+  background-color: transparent;
+  color: var(--cor-branco);
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+  border: 2px solid var(--cor-branco);
+  border-radius: 8px;
+  padding: 11px 18px;
+}
+
+/* =========================================================
+   SEÇÕES, CARDS E SELOS (PERCURSOS, KITS, DICAS)
+   ========================================================= */
+.secao {
+  padding: 36px 0;
+}
+
+.secao-espacada {
+  margin-top: 28px;
+}
+
+.subtitulo {
+  margin-top: 8px;
+  margin-bottom: 24px;
+  color: #475569;
+}
+
+.grid-cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.grid-dois {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.card {
+  background-color: var(--cor-branco);
+  border: 1px solid var(--cor-borda);
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.card h3 {
+  margin-bottom: 8px;
+  font-size: 1.15rem;
+}
+
+.card p {
+  font-size: 0.95rem;
+  margin-bottom: 12px;
+}
+
+.card-icone {
+  color: var(--cor-destaque);
+  font-size: 1.9rem;
+  margin-bottom: 8px;
+}
+
+/* Selos de informação (ex.: Volta de trem incluída) */
+.badge {
+  display: inline-block;
+  background-color: #E2E8F0;
+  color: var(--cor-texto);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+.badge-trem {
+  background-color: #FFEDD5;
+  color: #9A3412;
+}
+
+/* Faixa de destaque na página inicial */
+.faixa-info {
+  background-color: #ECFDF5;
+  border-top: 1px solid #D1FAE5;
+  border-bottom: 1px solid #D1FAE5;
+  padding: 34px 0;
+}
+
+.link-acao {
+  display: inline-block;
+  margin-top: 8px;
+  font-weight: 600;
+  color: var(--cor-destaque);
+  text-decoration: none;
+}
+
+.acao-centro {
+  margin-top: 24px;
+}
+
+/* =========================================================
+   FORMULÁRIOS (CADASTRO DO ATLETA E CÁLCULO DE PACE)
+   ========================================================= */
+.formulario-card {
+  background-color: var(--cor-branco);
+  border: 1px solid var(--cor-borda);
+  border-radius: 10px;
+  padding: 22px;
+  max-width: 560px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 16px;
+}
+
+.campo label {
+  font-weight: 600;
+  font-size: 0.92rem;
+  margin-bottom: 6px;
+}
+
+.campo input,
+.campo select {
+  font-family: var(--fonte-texto);
+  font-size: 1rem;
+  padding: 11px 12px;
+  border: 1px solid #CBD5E1;
+  border-radius: 8px;
+  background-color: var(--cor-branco);
+  color: var(--cor-texto);
+}
+
+.campo input:focus,
+.campo select:focus {
+  outline: 2px solid var(--cor-destaque);
+  border-color: transparent;
+}
+
+/* =========================================================
+   RODAPÉ
+   ========================================================= */
+.rodape {
+  background-color: var(--cor-principal);
+  color: var(--cor-branco);
+  padding: 24px 0;
+  margin-top: 40px;
+  text-align: center;
+}
+
+.rodape-menor {
+  font-size: 0.85rem;
+  color: #CBD5E1;
+  margin-top: 4px;
+}
+
+/* =========================================================
+   RESPONSIVIDADE PARA TELAS MAIORES (TABLET E COMPUTADOR)
+   ========================================================= */
+@media (min-width: 768px) {
+  .topo-conteudo {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .hero h1 {
+    font-size: 2.4rem;
+  }
+
+  .grid-cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .grid-dois {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+/* =========================================================
+   FUNDO DA PÁGINA INICIAL INTEIRA (CACHOEIRA)
+   ========================================================= */
+/* =========================================================
+   BANNER INICIAL COM A FOTO DA MATA (SEM IMAGEM NO FUNDO GERAL)
+   ========================================================= */
+body.pagina-inicial .hero {
+  background-image:
+    linear-gradient(rgba(27, 67, 50, 0.42), rgba(27, 67, 50, 0.56)),
+    url("img/mata.jpg.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+body.pagina-inicial .hero h1,
+body.pagina-inicial .hero p {
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+}
+/* =========================================================
+   VÍDEO DE DICAS PARA INICIANTES (dicas.html)
+   ========================================================= */
+.video-dicas-box {
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+}
+
+.video-dicas-box h2 {
+  margin-bottom: 6px;
+}
+
+.video-dicas-box p {
+  margin-bottom: 16px;
+}
+
+.video-responsivo {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: #0f172a;
+}
+
+.video-responsivo iframe,
+.video-responsivo video {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+/* Grade de 4 cartões equilibrada em telas maiores */
+@media (min-width: 768px) {
+  .grid-cards-quatro {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+}

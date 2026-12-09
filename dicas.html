@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dicas de Corrida e Pace — Desafio CWB</title>
+
+  <!-- Fontes do Google: Montserrat para títulos e Inter para textos -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+
+  <!-- Ícones gratuitos do Google Material Icons -->
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+  <!-- Folha de estilo principal -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Cabeçalho padrão -->
+  <header class="topo">
+    <div class="container topo-conteudo">
+      <a href="index.html" class="logo">
+        <span class="material-icons logo-icone">terrain</span>
+        <span>DESAFIO <strong>CWB</strong></span>
+      </a>
+
+      <nav class="menu">
+        <a href="index.html">Início</a>
+        <a href="provas.html">Provas e Kits</a>
+        <a href="dicas.html" class="ativo">Dicas de Corrida</a>
+        <a href="sobre.html">Sobre</a>
+        <a href="inscricoes.html">Minhas Inscrições</a>
+        <a href="cadastro.html" class="btn-menu">Cadastrar Atleta</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container secao">
+    <h1>Dicas de Corrida e Cálculo de Pace</h1>
+    <p class="subtitulo">
+      Orientações práticas para iniciantes na Serra do Mar, caminhada com guias e cálculo do seu ritmo de prova.
+    </p>
+
+    <!-- Dicas principais de trilha e corrida -->
+    <div class="grid-cards">
+      <article class="card">
+        <h3>Subidas e Ritmo</h3>
+        <p>Encurte a passada nas subidas do Caminho do Itupava e evite queimar a energia logo nos primeiros quilómetros.</p>
+      </article>
+
+      <article class="card">
+        <h3>Caminhada com Guias</h3>
+        <p>Ideal para quem quer conhecer os pontos do percurso com tranquilidade, segurança e acompanhamento de guias.</p>
+      </article>
+
+      <article class="card">
+        <h3>Hidratação e Kit</h3>
+        <p>Leve água na mochila de hidratação, mantenha o apito de fácil acesso e tenha o corta-vento à mão nas mudanças de tempo.</p>
+      </article>
+    </div>
+    <!-- Vídeo de dicas para atletas iniciantes -->
+    <section class="secao-espacada">
+      <div class="video-dicas-box">
+        <h2>Dicas de Corrida para Atletas Iniciantes</h2>
+        <p>Assista às orientações básicas de postura, respiração e controle de ritmo para começar com segurança.</p>
+        <div class="video-responsivo">
+          <iframe
+          src="https://www.youtube.com/embed/IGRfBDZ_qPE?start=79"
+            title="Dicas de corrida para atletas iniciantes"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- Formulário simples de cálculo e registo de pace (ligado ao JS / localStorage depois) -->
+    <section class="secao-espacada">
+      <!-- Dicas extras para começar bem na trilha -->
+    <section class="secao-espacada">
+      <h2>Guia Rápido para Quem Está Começando na Trilha</h2>
+      <p class="subtitulo">Ajustes práticos para adaptar o treino de rua ao terreno da Serra do Mar com segurança.</p>
+
+      <div class="grid-cards">
+        <article class="card">
+          <h3>Esqueça o ritmo da rua</h3>
+          <p>Na trilha, o tempo total e o esforço percebido importam mais que o pace por quilômetro.</p>
+        </article>
+
+        <article class="card">
+          <h3>Progrida devagar</h3>
+          <p>Comece alternando caminhada e trote em percursos curtos e com pouco desnível (como 5 km e até 200 m de elevação) antes de buscar distâncias ou subidas maiores.</p>
+        </article>
+
+        <article class="card">
+          <h3>Atenção às subidas e descidas</h3>
+          <p>Caminhar em subidas íngremes poupa energia, enquanto as descidas exigem mais controle e fortalecimento muscular para evitar lesões.</p>
+        </article>
+
+        <article class="card">
+          <h3>Leve o básico</h3>
+          <p>Comece com o tênis que você já tem (desde que fique firme no pé) e leve água, nutrição e itens básicos de segurança conforme o tempo da atividade aumenta.</p>
+        </article>
+      </div>
+          </section>
+      <!-- Dicas com humor leve para descontrair -->
+    <section class="secao-espacada">
+      <h2>Verdades que Ninguém te Conta Antes da Primeira Trilha</h2>
+      <p class="subtitulo">Um respiro leve entre uma subida e outra — mas com um fundo de verdade.</p>
+
+      <div class="grid-cards grid-cards-quatro">
+        <article class="card">
+          <h3>O pace misterioso da lama</h3>
+          <p>Na rua você sabe seu ritmo; na trilha, seu pace oficial passa a ser "devagar, mas vivo" depois de escorregar na mesma pedra duas vezes.</p>
+        </article>
+
+        <article class="card">
+          <h3>A subida que parecia curtinha</h3>
+          <p>Aquele trecho que no mapa parecia só uma marolinha vira uma escalada épica assim que suas pernas entram em modo economia de energia.</p>
+        </article>
+
+        <article class="card">
+          <h3>A caminhada do pinguim no dia seguinte</h3>
+          <p>Descer escada de costas ou segurar no corrimão com as duas mãos no dia seguinte à prova faz parte do pacote de estreia na serra.</p>
+        </article>
+
+        <article class="card">
+          <h3>O trem salvador da pátria</h3>
+          <p>Aquele apito ou lembrança do retorno depois do esforço ganha um valor emocional que nenhum relógio GPS consegue medir.</p>
+        </article>
+      </div>
+    </section>
+      <h2>Calcular e Guardar Pace</h2>
+      <form id="form-pace" class="formulario-card">
+        <div class="campo">
+          <label for="distancia-km">Distância percorrida (km)</label>
+          <input type="number" id="distancia-km" step="0.1" min="0.1" placeholder="Ex.: 5" required>
+        </div>
+
+        <div class="campo">
+          <label for="tempo-min">Tempo total (minutos)</label>
+          <input type="number" id="tempo-min" step="0.1" min="1" placeholder="Ex.: 28" required>
+        </div>
+
+        <button type="submit" class="btn-principal">Calcular e Salvar Pace</button>
+      </form>
+
+      <!-- Área onde o resultado calculado e o histórico salvo no localStorage vão aparecer -->
+      <div id="resultado-pace" class="card secao-espacada">
+        <p>Preencha a distância e o tempo para calcular o seu pace (min/km).</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé padrão -->
+  <footer class="rodape">
+    <div class="container">
+      <p><strong>DESAFIO CWB</strong> — Trilhas e Corridas no Caminho do Itupava.</p>
+      <p class="rodape-menor">Projeto Integrador • Desenvolvimento Web</p>
+    </div>
+  </footer>
+<!-- JavaScript principal para cálculo de pace e histórico no localStorage -->
+  <script src="script.js"></script>
+</body>
+</html>
