@@ -135,3 +135,108 @@ document.addEventListener("DOMContentLoaded", function () {
   configurarCalculadoraPace();
   renderizarHistoricoInscricoes();
 });
+/* =========================================================
+   CADASTRO DE ATLETA COM FALLBACK LOCAL (GITHUB PAGES)
+   ========================================================= */
+document.addEventListener("DOMContentLoaded", () => {
+  const formCadastro = document.querySelector('form[action*="cadastro.php"], #form-cadastro');
+  if (!formCadastro) return;
+
+  // Só ativa o fallback local fora do ambiente local com PHP (ex.: GitHub Pages)
+  const estaEmServidorLocal =
+    window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
+  if (estaEmServidorLocal) return;
+
+  formCadastro.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    const dados = new FormData(formCadastro);
+    const atleta = {
+      nome: (dados.get("nome") || "").toString().trim(),
+      email: (dados.get("email") || "").toString().trim(),
+      telefone: (dados.get("telefone") || "").toString().trim(),
+      percurso: (dados.get("percurso") || "").toString().trim(),
+      modalidade: (dados.get("modalidade") || "").toString().trim(),
+      kit: (dados.get("kit") || "").toString().trim(),
+      dataCadastro: new Date().toISOString()
+    };
+
+    if (!atleta.nome || !atleta.email || !atleta.telefone) {
+      alert("Preenche os campos obrigatórios antes de enviar.");
+      return;
+    }
+
+    const chave = "desafioCwbAtletas";
+    const listaAtual = JSON.parse(localStorage.getItem(chave) || "[]");
+    listaAtual.push(atleta);
+    localStorage.setItem(chave, JSON.stringify(listaAtual));
+
+    let aviso = document.getElementById("aviso-cadastro-local");
+    if (!aviso) {
+      aviso = document.createElement("div");
+      aviso.id = "aviso-cadastro-local";
+      aviso.style.marginTop = "16px";
+      aviso.style.padding = "14px";
+      aviso.style.borderRadius = "8px";
+      aviso.style.backgroundColor = "#e8f5e9";
+      aviso.style.color = "#1b4332";
+      formCadastro.insertAdjacentElement("afterend", aviso);
+    }
+
+    aviso.innerHTML = `<strong>Cadastro registado neste navegador!</strong> Atleta: <strong>${atleta.nome}</strong> (${atleta.percurso || "Percurso a definir"}).`;
+    formCadastro.reset();
+  });
+});
+/* =========================================================
+   CADASTRO DE ATLETA COM FALLBACK LOCAL (GITHUB PAGES)
+   ========================================================= */
+document.addEventListener("DOMContentLoaded", () => {
+  const formCadastro = document.querySelector('form[action*="cadastro.php"], #form-cadastro');
+  if (!formCadastro) return;
+
+  // Só ativa o fallback local fora do servidor local com PHP (ex.: GitHub Pages)
+  const estaEmServidorLocal =
+    window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
+  if (estaEmServidorLocal) return;
+
+  formCadastro.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    const dados = new FormData(formCadastro);
+    const atleta = {
+      nome: (dados.get("nome") || "").toString().trim(),
+      email: (dados.get("email") || "").toString().trim(),
+      telefone: (dados.get("telefone") || "").toString().trim(),
+      percurso: (dados.get("percurso") || "").toString().trim(),
+      modalidade: (dados.get("modalidade") || "").toString().trim(),
+      kit: (dados.get("kit") || "").toString().trim(),
+      meia: (dados.get("meia") || "").toString().trim(),
+      dataCadastro: new Date().toISOString()
+    };
+
+    if (!atleta.nome || !atleta.email || !atleta.telefone) {
+      alert("Preenche os campos obrigatórios antes de enviar.");
+      return;
+    }
+
+    const chave = "desafioCwbAtletas";
+    const listaAtual = JSON.parse(localStorage.getItem(chave) || "[]");
+    listaAtual.push(atleta);
+    localStorage.setItem(chave, JSON.stringify(listaAtual));
+
+    let aviso = document.getElementById("aviso-cadastro-local");
+    if (!aviso) {
+      aviso = document.createElement("div");
+      aviso.id = "aviso-cadastro-local";
+      aviso.style.marginTop = "16px";
+      aviso.style.padding = "14px";
+      aviso.style.borderRadius = "8px";
+      aviso.style.backgroundColor = "#e8f5e9";
+      aviso.style.color = "#1b4332";
+      formCadastro.insertAdjacentElement("afterend", aviso);
+    }
+
+    aviso.innerHTML = `<strong>Cadastro registado neste navegador!</strong> Atleta: <strong>${atleta.nome}</strong> • Percurso: <strong>${atleta.percurso || "A definir"}</strong> • ${atleta.meia}.`;
+    formCadastro.reset();
+  });
+});
