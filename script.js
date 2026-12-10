@@ -150,17 +150,23 @@ document.addEventListener("DOMContentLoaded", () => {
   formCadastro.addEventListener("submit", (event) => {
     event.preventDefault();
 
-    const dados = new FormData(formCadastro);
-    const atleta = {
-      nome: (dados.get("nome") || "").toString().trim(),
-      email: (dados.get("email") || "").toString().trim(),
-      telefone: (dados.get("telefone") || "").toString().trim(),
-      percurso: (dados.get("percurso") || "").toString().trim(),
-      modalidade: (dados.get("modalidade") || "").toString().trim(),
-      kit: (dados.get("kit") || "").toString().trim(),
-      dataCadastro: new Date().toISOString()
+   const lerCampo = (chave) => {
+      const el =
+        formCadastro.querySelector(`[name="${chave}"]`) ||
+        formCadastro.querySelector(`#${chave}`);
+      return el ? el.value.trim() : "";
     };
 
+    const atleta = {
+      nome: lerCampo("nome"),
+      email: lerCampo("email"),
+      telefone: lerCampo("telefone"),
+      percurso: lerCampo("percurso"),
+      modalidade: lerCampo("modalidade"),
+      kit: lerCampo("kit"),
+      meia: lerCampo("meia"),
+      dataCadastro: new Date().toISOString()
+    };
     if (!atleta.nome || !atleta.email || !atleta.telefone) {
       alert("Preenche os campos obrigatórios antes de enviar.");
       return;
