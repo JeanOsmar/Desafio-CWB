@@ -139,7 +139,7 @@ document.addEventListener("DOMContentLoaded", function () {
    CADASTRO DE ATLETA COM FALLBACK LOCAL (GITHUB PAGES)
    ========================================================= */
 document.addEventListener("DOMContentLoaded", () => {
-  const formCadastro = document.querySelector('form[action*="cadastro.php"], #form-cadastro');
+  const formCadastro = document.querySelector("form");
   if (!formCadastro) return;
 
   // Só ativa o fallback local fora do ambiente local com PHP (ex.: GitHub Pages)
