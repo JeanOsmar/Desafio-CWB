@@ -12,22 +12,24 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $percurso   = trim($_POST["percurso"] ?? "");
     $modalidade = trim($_POST["modalidade"] ?? "");
     $kit        = trim($_POST["kit"] ?? "");
+    $meia = trim($_POST["meia"] ?? "");
 
     // Garante que os campos obrigatórios não estão vazios
     if ($nome !== "" && $email !== "" && $telefone !== "" && $percurso !== "" && $modalidade !== "" && $kit !== "") {
 
         // Prepara o comando SQL com parâmetros (?) para evitar SQL Injection
-        $sql = "INSERT INTO atletas (nome, email, telefone, percurso, modalidade, kit) VALUES (?, ?, ?, ?, ?, ?)";
+        $sql = "INSERT INTO atletas (nome, email, telefone, percurso, modalidade, kit, meia) VALUES (?, ?, ?, ?, ?, ?, ?)";
         $stmt = mysqli_prepare($conn, $sql);
 
         if ($stmt) {
             // Liga as 6 variáveis (todas strings = "ssssss") aos parâmetros do SQL
-            mysqli_stmt_bind_param($stmt, "ssssss", $nome, $email, $telefone, $percurso, $modalidade, $kit);
+            mysqli_stmt_bind_param($stmt, "sssssss", $nome, $email, $telefone, $percurso, $modalidade, $kit, $meia);
 
             // Executa a inserção na tabela atletas
             if (mysqli_stmt_execute($stmt)) {
                 echo "<h2>Cadastro realizado com sucesso!</h2>";
                 echo "<p>Atleta: <strong>" . htmlspecialchars($nome) . "</strong> — Percurso: <strong>" . htmlspecialchars($percurso) . "</strong></p>";
+                echo "<p>Meia: <strong>" . htmlspecialchars($meia) . "</strong></p>";
                 echo '<p><a href="cadastro.html">Voltar ao cadastro</a> | <a href="index.html">Ir para o início</a></p>';
             } else {
                 echo "<p>Erro ao guardar o cadastro: " . htmlspecialchars(mysqli_stmt_error($stmt)) . "</p>";
