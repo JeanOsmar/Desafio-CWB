@@ -43,7 +43,7 @@
       Preencha seus dados para registrar seu perfil no <strong>Desafio CWB</strong> e escolher seu percurso no Caminho do Itupava.
     </p>
 
-    <!-- Formulário enviado via POST para o cadastro.php salvar no banco de dados -->
+    <!-- Formulário enviado via POST para o cadastro.php no XAMPP ou salvo localmente no GitHub Pages -->
     <!-- Observação LGPD: pedimos apenas dados básicos de contato e prova (sem CPF ou endereço residencial) -->
     <form action="cadastro.php" method="POST" class="formulario-card">
       <div class="campo">
@@ -89,14 +89,14 @@
         </select>
       </div>
 
-        <div class="campo">
-          <label for="meia">Status na Prova (Cor da Meia)</label>
-          <select id="meia" name="meia" required>
-            <option value="">Selecione uma opção</option>
-            <option value="Meia Colorida (Solteiro/a)">Solteiro(a) — Vou de meia colorida</option>
-            <option value="Meia Preta (Com acompanhante)">Já tenho acompanhante — Vou de meia preta</option>
-          </select>
-        </div>
+      <div class="campo">
+        <label for="meia">Status na Prova (Cor da Meia)</label>
+        <select id="meia" name="meia" required>
+          <option value="">Selecione uma opção</option>
+          <option value="Meia Colorida (Solteiro/a)">Solteiro(a) — Vou de meia colorida</option>
+          <option value="Meia Preta (Com acompanhante)">Já tenho acompanhante — Vou de meia preta</option>
+        </select>
+      </div>
 
       <button type="submit" class="btn-principal">Salvar Cadastro</button>
     </form>
@@ -109,7 +109,51 @@
       <p class="rodape-menor">Projeto Integrador • Desenvolvimento Web</p>
     </div>
   </footer>
-  <script src="script.js"></script>
 
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const formCadastro = document.querySelector(".formulario-card");
+      if (!formCadastro) return;
+
+      const ehLocal =
+        window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
+      if (ehLocal) return;
+
+      formCadastro.addEventListener("submit", (event) => {
+        event.preventDefault();
+
+        const atleta = {
+          nome: document.getElementById("nome").value.trim(),
+          email: document.getElementById("email").value.trim(),
+          telefone: document.getElementById("telefone").value.trim(),
+          percurso: document.getElementById("percurso").value,
+          modalidade: document.getElementById("modalidade").value,
+          kit: document.getElementById("kit").value,
+          meia: document.getElementById("meia").value,
+          dataCadastro: new Date().toISOString()
+        };
+
+        const chave = "desafioCwbAtletas";
+        const listaAtual = JSON.parse(localStorage.getItem(chave) || "[]");
+        listaAtual.push(atleta);
+        localStorage.setItem(chave, JSON.stringify(listaAtual));
+
+        let aviso = document.getElementById("aviso-cadastro-local");
+        if (!aviso) {
+          aviso = document.createElement("div");
+          aviso.id = "aviso-cadastro-local";
+          aviso.style.marginTop = "16px";
+          aviso.style.padding = "14px";
+          aviso.style.borderRadius = "8px";
+          aviso.style.backgroundColor = "#e8f5e9";
+          aviso.style.color = "#1b4332";
+          formCadastro.insertAdjacentElement("afterend", aviso);
+        }
+
+        aviso.innerHTML = `<strong>Cadastro realizado com sucesso!</strong> Atleta: <strong>${atleta.nome}</strong> • Percurso: <strong>${atleta.percurso}</strong> • <strong>${atleta.meia}</strong>.`;
+        formCadastro.reset();
+      });
+    });
+  </script>
 </body>
 </html>

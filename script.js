@@ -2,10 +2,8 @@
    DESAFIO CWB — CÁLCULO DE PACE E HISTÓRICO (localStorage)
    ========================================================= */
 
-// Chave única usada para guardar e ler os treinos no localStorage do navegador
 const CHAVE_PACE = "desafio_cwb_historico_pace";
 
-// Lê a lista de treinos guardados no localStorage (ou devolve um array vazio se ainda não houver)
 function obterHistoricoPace() {
   const dadosSalvos = localStorage.getItem(CHAVE_PACE);
   if (!dadosSalvos) {
@@ -14,17 +12,14 @@ function obterHistoricoPace() {
   return JSON.parse(dadosSalvos);
 }
 
-// Guarda a lista atualizada de treinos no localStorage em formato JSON
 function guardarHistoricoPace(lista) {
   localStorage.setItem(CHAVE_PACE, JSON.stringify(lista));
 }
 
-// Formata um valor decimal em minutos (ex.: 5.5) para "5:30 min/km"
 function formatarPace(paceDecimal) {
   const minutos = Math.floor(paceDecimal);
   let segundos = Math.round((paceDecimal - minutos) * 60);
 
-  // Se arredondar para 60 segundos, soma 1 minuto e zera os segundos
   if (segundos === 60) {
     return `${minutos + 1}:00 min/km`;
   }
@@ -33,29 +28,25 @@ function formatarPace(paceDecimal) {
   return `${minutos}:${segundosFormatados} min/km`;
 }
 
-// Configura o formulário de cálculo de pace na página dicas.html
 function configurarCalculadoraPace() {
   const formPace = document.getElementById("form-pace");
   const resultadoDiv = document.getElementById("resultado-pace");
 
-  // Só executa se estes elementos existirem na página atual
   if (!formPace || !resultadoDiv) {
     return;
   }
 
   formPace.addEventListener("submit", function (evento) {
-    evento.preventDefault(); // Impede o recarregamento padrão da página
+    evento.preventDefault();
 
     const distancia = parseFloat(document.getElementById("distancia-km").value);
     const tempo = parseFloat(document.getElementById("tempo-min").value);
 
-    // Validação simples para evitar divisão por zero ou valores inválidos
     if (isNaN(distancia) || isNaN(tempo) || distancia <= 0 || tempo <= 0) {
       resultadoDiv.innerHTML = "<p>Informe uma distância e um tempo válidos maiores que zero.</p>";
       return;
     }
 
-    // Cálculo do pace médio (minutos por quilómetro)
     const paceDecimal = tempo / distancia;
     const paceFormatado = formatarPace(paceDecimal);
 
@@ -67,12 +58,10 @@ function configurarCalculadoraPace() {
       dataHora: new Date().toLocaleString("pt-BR")
     };
 
-    // Adiciona o novo treino no início do histórico e guarda no localStorage
     const historico = obterHistoricoPace();
     historico.unshift(novoRegisto);
     guardarHistoricoPace(historico);
 
-    // Exibe o resultado na tela do dicas.html
     resultadoDiv.innerHTML = `
       <h3>Pace calculado e guardado!</h3>
       <p><strong>Ritmo médio:</strong> ${paceFormatado} (${novoRegisto.paceDecimal} min/km)</p>
@@ -84,11 +73,9 @@ function configurarCalculadoraPace() {
   });
 }
 
-// Renderiza os registos guardados no localStorage na página inscricoes.html
 function renderizarHistoricoInscricoes() {
   const listaDiv = document.getElementById("lista-inscricoes-local");
 
-  // Só executa se este elemento existir na página atual
   if (!listaDiv) {
     return;
   }
@@ -130,69 +117,12 @@ function renderizarHistoricoInscricoes() {
   }
 }
 
-// Inicializa as funções assim que o DOM estiver carregado
-document.addEventListener("DOMContentLoaded", function () {
-  configurarCalculadoraPace();
-  renderizarHistoricoInscricoes();
-});
 /* =========================================================
    CADASTRO DE ATLETA COM FALLBACK LOCAL (GITHUB PAGES)
    ========================================================= */
-document.addEventListener("DOMContentLoaded", () => {
-  const formCadastro = document.querySelector("form");
-  if (!formCadastro) return;
-
-  // Só ativa o fallback local fora do ambiente local com PHP (ex.: GitHub Pages)
-  const estaEmServidorLocal =
-    window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
-  if (estaEmServidorLocal) return;
-
-  formCadastro.addEventListener("submit", (event) => {
-    event.preventDefault();
-
-    const dados = new FormData(formCadastro);
-    const atleta = {
-      nome: (dados.get("nome") || "").toString().trim(),
-      email: (dados.get("email") || "").toString().trim(),
-      telefone: (dados.get("telefone") || "").toString().trim(),
-      percurso: (dados.get("percurso") || "").toString().trim(),
-      modalidade: (dados.get("modalidade") || "").toString().trim(),
-      kit: (dados.get("kit") || "").toString().trim(),
-      dataCadastro: new Date().toISOString()
-    };
-
-    if (!atleta.nome || !atleta.email || !atleta.telefone) {
-      alert("Preenche os campos obrigatórios antes de enviar.");
-      return;
-    }
-
-    const chave = "desafioCwbAtletas";
-    const listaAtual = JSON.parse(localStorage.getItem(chave) || "[]");
-    listaAtual.push(atleta);
-    localStorage.setItem(chave, JSON.stringify(listaAtual));
-
-    let aviso = document.getElementById("aviso-cadastro-local");
-    if (!aviso) {
-      aviso = document.createElement("div");
-      aviso.id = "aviso-cadastro-local";
-      aviso.style.marginTop = "16px";
-      aviso.style.padding = "14px";
-      aviso.style.borderRadius = "8px";
-      aviso.style.backgroundColor = "#e8f5e9";
-      aviso.style.color = "#1b4332";
-      formCadastro.insertAdjacentElement("afterend", aviso);
-    }
-
-    aviso.innerHTML = `<strong>Cadastro registado neste navegador!</strong> Atleta: <strong>${atleta.nome}</strong> (${atleta.percurso || "Percurso a definir"}).`;
-    formCadastro.reset();
-  });
-});
-/* =========================================================
-   CADASTRO DE ATLETA COM FALLBACK LOCAL (GITHUB PAGES)
-   ========================================================= */
-document.addEventListener("DOMContentLoaded", () => {
-  const formCadastro = document.querySelector('form[action*="cadastro.php"], #form-cadastro');
-  if (!formCadastro) return;
+function configurarCadastroLocal() {
+  const formCadastro = document.querySelector("main form") || document.querySelector("form");
+  if (!formCadastro || formCadastro.id === "form-pace") return;
 
   // Só ativa o fallback local fora do servidor local com PHP (ex.: GitHub Pages)
   const estaEmServidorLocal =
@@ -202,22 +132,34 @@ document.addEventListener("DOMContentLoaded", () => {
   formCadastro.addEventListener("submit", (event) => {
     event.preventDefault();
 
-    const dados = new FormData(formCadastro);
-    const atleta = {
-      nome: (dados.get("nome") || "").toString().trim(),
-      email: (dados.get("email") || "").toString().trim(),
-      telefone: (dados.get("telefone") || "").toString().trim(),
-      percurso: (dados.get("percurso") || "").toString().trim(),
-      modalidade: (dados.get("modalidade") || "").toString().trim(),
-      kit: (dados.get("kit") || "").toString().trim(),
-      meia: (dados.get("meia") || "").toString().trim(),
-      dataCadastro: new Date().toISOString()
-    };
+    const camposTexto = Array.from(
+      formCadastro.querySelectorAll('input:not([type="hidden"]):not([type="submit"])')
+    );
+    const selects = Array.from(formCadastro.querySelectorAll("select"));
 
-    if (!atleta.nome || !atleta.email || !atleta.telefone) {
+    const nome = camposTexto[0] ? camposTexto[0].value.trim() : "";
+    const email = camposTexto[1] ? camposTexto[1].value.trim() : "";
+    const telefone = camposTexto[2] ? camposTexto[2].value.trim() : "";
+    const percurso = selects[0] ? selects[0].value.trim() : "";
+    const modalidade = selects[1] ? selects[1].value.trim() : "";
+    const kit = selects[2] ? selects[2].value.trim() : "";
+    const meia = selects[3] ? selects[3].value.trim() : "";
+
+    if (!nome || !email || !telefone) {
       alert("Preenche os campos obrigatórios antes de enviar.");
       return;
     }
+
+    const atleta = {
+      nome,
+      email,
+      telefone,
+      percurso,
+      modalidade,
+      kit,
+      meia,
+      dataCadastro: new Date().toISOString()
+    };
 
     const chave = "desafioCwbAtletas";
     const listaAtual = JSON.parse(localStorage.getItem(chave) || "[]");
@@ -236,7 +178,14 @@ document.addEventListener("DOMContentLoaded", () => {
       formCadastro.insertAdjacentElement("afterend", aviso);
     }
 
-    aviso.innerHTML = `<strong>Cadastro registado neste navegador!</strong> Atleta: <strong>${atleta.nome}</strong> • Percurso: <strong>${atleta.percurso || "A definir"}</strong> • ${atleta.meia}.`;
+    aviso.innerHTML = `<strong>Cadastro registado neste navegador!</strong> Atleta: <strong>${atleta.nome}</strong> • Percurso: <strong>${atleta.percurso || "A definir"}</strong> • ${atleta.meia || "Meia não informada"}.`;
     formCadastro.reset();
   });
+}
+
+// Inicializa todas as funções assim que a página carregar
+document.addEventListener("DOMContentLoaded", function () {
+  configurarCalculadoraPace();
+  renderizarHistoricoInscricoes();
+  configurarCadastroLocal();
 });
