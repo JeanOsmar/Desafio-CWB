@@ -43,7 +43,7 @@
       Preencha seus dados para registrar seu perfil no <strong>Desafio CWB</strong> e escolher seu percurso no Caminho do Itupava.
     </p>
 
-    <!-- Formulário enviado via POST para o cadastro.php salvar no banco de dados -->
+    <!-- Formulário enviado via POST para o cadastro.php no XAMPP ou salvo localmente no GitHub Pages -->
     <!-- Observação LGPD: pedimos apenas dados básicos de contato e prova (sem CPF ou endereço residencial) -->
     <form action="cadastro.php" method="POST" class="formulario-card">
       <div class="campo">
@@ -89,14 +89,14 @@
         </select>
       </div>
 
-        <div class="campo">
-          <label for="meia">Status na Prova (Cor da Meia)</label>
-          <select id="meia" name="meia" required>
-            <option value="">Selecione uma opção</option>
-            <option value="Meia Colorida (Solteiro/a)">Solteiro(a) — Vou de meia colorida</option>
-            <option value="Meia Preta (Com acompanhante)">Já tenho acompanhante — Vou de meia preta</option>
-          </select>
-        </div>
+      <div class="campo">
+        <label for="meia">Status na Prova (Cor da Meia)</label>
+        <select id="meia" name="meia" required>
+          <option value="">Selecione uma opção</option>
+          <option value="Meia Colorida (Solteiro/a)">Solteiro(a) — Vou de meia colorida</option>
+          <option value="Meia Preta (Com acompanhante)">Já tenho acompanhante — Vou de meia preta</option>
+        </select>
+      </div>
 
       <button type="submit" class="btn-principal">Salvar Cadastro</button>
     </form>
@@ -109,7 +109,7 @@
       <p class="rodape-menor">Projeto Integrador • Desenvolvimento Web</p>
     </div>
   </footer>
-  <script src="script.js"></script>
 
+  <script src="script.js"></script>
 </body>
 </html>
