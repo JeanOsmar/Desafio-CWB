@@ -295,6 +295,10 @@ a {
   margin-bottom: 16px;
 }
 
+.campo[hidden] {
+  display: none;
+}
+
 .campo label {
   font-weight: 600;
   font-size: 0.92rem;
@@ -410,6 +414,241 @@ body.pagina-inicial .hero p {
   border: 0;
   display: block;
 }
+
+.pagina-sucesso {
+  min-height: 100vh;
+  background: #10251d;
+  color: #fff;
+}
+
+.sucesso-fundo {
+  position: relative;
+  display: flex;
+  min-height: 100vh;
+  align-items: center;
+  overflow: hidden;
+  background-color: #10251d;
+  isolation: isolate;
+}
+
+.sucesso-fundo::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(7, 24, 18, 0.78) 0%, rgba(7, 24, 18, 0.48) 48%, rgba(7, 24, 18, 0.16) 100%);
+  content: "";
+}
+
+.sucesso-slides,
+.sucesso-slide {
+  position: absolute;
+  inset: 0;
+}
+
+.sucesso-slides {
+  z-index: -2;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  background: #10251d;
+}
+
+.sucesso-slide:nth-child(-n + 4) {
+  grid-column: span 3;
+}
+
+.sucesso-slide:nth-child(n + 5) {
+  grid-column: span 4;
+}
+
+.sucesso-slide {
+  position: relative;
+  inset: auto;
+  min-width: 0;
+  min-height: 0;
+  background-position: center;
+  background-size: cover;
+  opacity: 1;
+}
+
+.sucesso-conteudo {
+  position: relative;
+  z-index: 1;
+  padding-top: 30px;
+  padding-bottom: 36px;
+}
+
+.sucesso-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #fff;
+  font-family: var(--fonte-titulo);
+  font-size: 1.15rem;
+  text-decoration: none;
+}
+
+.sucesso-logo .material-icons {
+  color: #ff9a45;
+  font-size: 1.6rem;
+}
+
+.sucesso-mensagem {
+  width: min(100%, 590px);
+  margin-top: 52px;
+  padding: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  background: rgba(13, 31, 24, 0.82);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.22);
+  backdrop-filter: blur(8px);
+}
+
+.sucesso-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  color: #b7edc9;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.sucesso-status .material-icons {
+  font-size: 1.25rem;
+}
+
+.sucesso-mensagem h1 {
+  margin-bottom: 10px;
+  color: #fff;
+  font-size: clamp(1.7rem, 4vw, 2.45rem);
+}
+
+.sucesso-intro {
+  margin-bottom: 22px;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.sucesso-detalhes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 20px;
+  padding: 18px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.sucesso-detalhes div {
+  min-width: 0;
+}
+
+.sucesso-detalhes dt {
+  margin-bottom: 3px;
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 0.78rem;
+}
+
+.sucesso-detalhes dd {
+  overflow-wrap: anywhere;
+  color: #fff;
+  font-weight: 600;
+}
+
+.sucesso-valor {
+  display: grid;
+  gap: 3px;
+  padding: 16px 0 4px;
+}
+
+.sucesso-valor > span:first-child,
+.sucesso-valor-extra {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.85rem;
+}
+
+.sucesso-valor strong {
+  color: #fff;
+  font-size: 1.05rem;
+}
+
+.sucesso-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+  margin-top: 20px;
+}
+
+.sucesso-whatsapp {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 10px 16px;
+  border-radius: 6px;
+  background: #f97316;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.sucesso-whatsapp:hover {
+  transform: translateY(-1px);
+  background: #e85d0c;
+}
+
+.sucesso-voltar,
+.sucesso-inicio {
+  color: #fff;
+  font-size: 0.9rem;
+  text-decoration-color: rgba(255, 255, 255, 0.58);
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 600px) {
+  .sucesso-fundo {
+    align-items: flex-start;
+  }
+
+  .sucesso-fundo::after {
+    background: linear-gradient(180deg, rgba(7, 24, 18, 0.24) 0%, rgba(7, 24, 18, 0.55) 32%, rgba(7, 24, 18, 0.86) 100%);
+  }
+
+  .sucesso-slides {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(4, minmax(0, 1fr));
+  }
+
+  .sucesso-slide:nth-child(-n + 6) {
+    grid-column: span 1;
+  }
+
+  .sucesso-slide:nth-child(7) {
+    grid-column: span 2;
+  }
+
+  .sucesso-mensagem {
+    margin-top: 35vh;
+    padding: 22px 18px;
+  }
+
+  .sucesso-detalhes {
+    gap: 12px;
+  }
+
+  .sucesso-acoes {
+    align-items: stretch;
+  }
+
+  .sucesso-whatsapp {
+    width: 100%;
+  }
+}
+
 /* Grade de 4 cartões equilibrada em telas maiores */
 @media (min-width: 768px) {
   .grid-cards-quatro {
