@@ -174,7 +174,29 @@ function configurarCadastroLocal() {
       formCadastro.insertAdjacentElement("afterend", aviso);
     }
 
-    aviso.innerHTML = `<strong>Cadastro registado neste navegador!</strong> Atleta: <strong>${atleta.nome}</strong> • Percurso: <strong>${atleta.percurso || "A definir"}</strong> • ${atleta.meia || "Meia não informada"}.`;
+    const percursoExibicao = atleta.percurso === "1a Cachoeira"
+      ? "1° Cachoeira"
+      : atleta.percurso || "A definir";
+    const nomeAtleta = document.createElement("strong");
+    nomeAtleta.textContent = atleta.nome;
+    const percursoAtleta = document.createElement("strong");
+    percursoAtleta.textContent = percursoExibicao;
+    const linkGrupo = document.createElement("a");
+    linkGrupo.href = "https://chat.whatsapp.com/JwvtkScgJm9DqS5JqHJssw?s=cl&p=a&iam=2";
+    linkGrupo.target = "_blank";
+    linkGrupo.rel = "noopener noreferrer";
+    linkGrupo.textContent = "Entrar no grupo do WhatsApp";
+
+    aviso.replaceChildren(
+      document.createElement("strong"),
+      document.createTextNode(" Atleta: "),
+      nomeAtleta,
+      document.createTextNode(" • Percurso: "),
+      percursoAtleta,
+      document.createTextNode(` • ${atleta.meia || "Meia não informada"}. Acesse o grupo: `),
+      linkGrupo
+    );
+    aviso.firstElementChild.textContent = "Cadastro registado neste navegador!";
     formCadastro.reset();
   });
 }

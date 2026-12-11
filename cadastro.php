@@ -30,6 +30,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 echo "<h2>Cadastro realizado com sucesso!</h2>";
                 echo "<p>Atleta: <strong>" . htmlspecialchars($nome) . "</strong> — Percurso: <strong>" . htmlspecialchars($percurso) . "</strong></p>";
                 echo "<p>Meia: <strong>" . htmlspecialchars($meia) . "</strong></p>";
+                echo '<p>Inscrição confirmada. <a href="https://chat.whatsapp.com/JwvtkScgJm9DqS5JqHJssw?s=cl&amp;p=a&amp;iam=2" target="_blank" rel="noopener noreferrer">Entrar no grupo do WhatsApp</a></p>';
                 echo '<p><a href="cadastro.html">Voltar ao cadastro</a> | <a href="index.html">Ir para o início</a></p>';
             } else {
                 echo "<p>Erro ao guardar o cadastro: " . htmlspecialchars(mysqli_stmt_error($stmt)) . "</p>";
