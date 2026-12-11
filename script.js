@@ -124,6 +124,30 @@ function configurarCadastroLocal() {
   const formCadastro = document.querySelector("main form") || document.querySelector("form");
   if (!formCadastro || formCadastro.id === "form-pace") return;
 
+  const campoBilheteTrem = document.getElementById("campo-bilhete-trem");
+  const avisoTrem = document.getElementById("aviso-trem");
+  const percursoSelect = formCadastro.elements.namedItem("percurso");
+  const atualizarOpcaoTrem = () => {
+    if (!campoBilheteTrem || !percursoSelect) return;
+    const permiteTrem = ["Casa do Barão", "Porto de Cima"].includes(percursoSelect.value);
+    campoBilheteTrem.hidden = !permiteTrem;
+    campoBilheteTrem.style.display = permiteTrem ? "flex" : "none";
+    if (avisoTrem) {
+      avisoTrem.textContent = permiteTrem
+        ? "Este percurso permite adicionar o bilhete de volta de trem por R$ 45,00. Marque a opção abaixo se desejar."
+        : "O bilhete de volta de trem (R$ 45,00) está disponível para Casa do Barão ou Porto de Cima. Selecione um desses percursos para adicioná-lo.";
+    }
+    if (!permiteTrem) {
+      const bilheteTrem = formCadastro.elements.namedItem("bilhete_trem");
+      if (bilheteTrem) bilheteTrem.checked = false;
+    }
+  };
+
+  if (percursoSelect) {
+    percursoSelect.addEventListener("change", atualizarOpcaoTrem);
+    atualizarOpcaoTrem();
+  }
+
   // Só ativa o fallback local fora do servidor local com PHP (ex.: GitHub Pages)
   const estaEmServidorLocal =
     window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
@@ -140,6 +164,7 @@ function configurarCadastroLocal() {
     const modalidade = (campos.modalidade || "").trim();
     const kit = (campos.kit || "").trim();
     const meia = (campos.meia || "").trim();
+    const bilheteTrem = campos.bilhete_trem === "Sim" ? "Sim" : "Não";
 
     if (!formCadastro.checkValidity()) {
       formCadastro.reportValidity();
@@ -154,6 +179,7 @@ function configurarCadastroLocal() {
       modalidade,
       kit,
       meia,
+      bilhete_trem: bilheteTrem,
       dataCadastro: new Date().toISOString()
     };
 
@@ -177,6 +203,9 @@ function configurarCadastroLocal() {
     const percursoExibicao = atleta.percurso === "1a Cachoeira"
       ? "1° Cachoeira"
       : atleta.percurso || "A definir";
+    const valorKit = { "Básico (Apito)": 0, "Corta-Vento": 75, Hidratação: 75, Completo: 130 }[atleta.kit] || 0;
+    const valorTrem = atleta.bilhete_trem === "Sim" ? 45 : 0;
+    const adicionais = valorKit + valorTrem;
     const nomeAtleta = document.createElement("strong");
     nomeAtleta.textContent = atleta.nome;
     const percursoAtleta = document.createElement("strong");
@@ -193,7 +222,7 @@ function configurarCadastroLocal() {
       nomeAtleta,
       document.createTextNode(" • Percurso: "),
       percursoAtleta,
-      document.createTextNode(` • ${atleta.meia || "Meia não informada"}. Acesse o grupo: `),
+      document.createTextNode(` • ${atleta.meia || "Meia não informada"}. Inscrição base: 1 kg de alimento. Adicionais: R$ ${adicionais.toFixed(2).replace(".", ",")}. Acesse o grupo: `),
       linkGrupo
     );
     aviso.firstElementChild.textContent = "Cadastro registado neste navegador!";

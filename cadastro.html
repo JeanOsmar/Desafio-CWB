@@ -66,10 +66,11 @@
         <select id="percurso" name="percurso" required>
           <option value="">Selecione um percurso</option>
           <option value="1a Cachoeira">1ª Cachoeira</option>
-          <option value="Casa do Barão">Casa do Barão (volta de trem incluída)</option>
-          <option value="Porto de Cima">Porto de Cima (volta de trem incluída)</option>
+          <option value="Casa do Barão">Casa do Barão (bilhete de trem opcional: R$ 45,00)</option>
+          <option value="Porto de Cima">Porto de Cima (bilhete de trem opcional: R$ 45,00)</option>
         </select>
       </div>
+      <p class="aviso-trem" id="aviso-trem">O bilhete de volta de trem (R$ 45,00) está disponível para Casa do Barão ou Porto de Cima. Selecione um desses percursos para adicioná-lo.</p>
 
       <div class="campo">
         <label for="modalidade">Modalidade</label>
@@ -82,11 +83,20 @@
       <div class="campo">
         <label for="kit">Kit desejado</label>
         <select id="kit" name="kit" required>
-          <option value="Básico (Apito)">Apito de segurança</option>
-          <option value="Corta-Vento">Jaqueta corta-vento</option>
-          <option value="Hidratação">Mochila de hidratação</option>
-          <option value="Completo">Kit completo (apito + corta-vento + mochila de hidratação)</option>
+          <option value="Básico (Apito)">Kit Básico: apito + meia escolhida (R$ 0,00 adicional)</option>
+          <option value="Corta-Vento">Jaqueta corta-vento (R$ 75,00)</option>
+          <option value="Hidratação">Mochila de hidratação (R$ 75,00)</option>
+          <option value="Completo">Kit completo: apito + meia + corta-vento + mochila (R$ 130,00)</option>
         </select>
+      </div>
+
+      <p><strong>Inscrição base:</strong> 1 kg de alimento não perecível, entregue na largada para doação em Curitiba/Morretes.</p>
+
+      <div class="campo" id="campo-bilhete-trem" hidden>
+        <label>
+          <input type="checkbox" id="bilhete_trem" name="bilhete_trem" value="Sim">
+          Adicionar bilhete de trem para a volta (+ R$ 45,00)
+        </label>
       </div>
 
       <div class="campo">
